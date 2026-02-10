@@ -1,0 +1,137 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Student {
+    String id;
+    String name;
+    double grade1, grade2, grade3;
+    double average;
+    String remark;
+
+    // Constructor
+    Student(String id, String name, double g1, double g2, double g3) {
+        this.id = id;
+        this.name = name;
+        this.grade1 = g1;
+        this.grade2 = g2;
+        this.grade3 = g3;
+        computeAverageAndRemark();
+    }
+
+    // Method to compute average and remark
+    void computeAverageAndRemark() {
+        average = (grade1 + grade2 + grade3) / 3;
+
+        if (average >= 90)
+            remark = "Excellent";
+        else if (average >= 80)
+            remark = "Very Good";
+        else if (average >= 70)
+            remark = "Good";
+        else if (average >= 60)
+            remark = "Needs Improvement";
+        else
+            remark = "Fail";
+    }
+}
+
+public class StudentManagementSystem {
+
+    static Scanner scanner = new Scanner(System.in);
+    static ArrayList<Student> students = new ArrayList<>();
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            showMenu();
+            choice = getIntInput("Enter choice: ");
+
+            switch (choice) {
+                case 1:
+                    addStudent();
+                    break;
+                case 2:
+                    viewStudents();
+                    break;
+                case 3:
+                    System.out.println("Exiting program...");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 3);
+    }
+
+    // Display menu
+    static void showMenu() {
+        System.out.println("\nSTUDENT GRADE MANAGEMENT SYSTEM");
+        System.out.println("1. Add Student");
+        System.out.println("2. View All Students");
+        System.out.println("3. Exit");
+    }
+
+    // Add student
+    static void addStudent() {
+        System.out.print("Enter ID: ");
+        String id = scanner.nextLine();
+
+        System.out.print("Enter Name: ");
+        String name = scanner.nextLine();
+
+        double g1 = getGrade("Enter Grade for Subject 1: ");
+        double g2 = getGrade("Enter Grade for Subject 2: ");
+        double g3 = getGrade("Enter Grade for Subject 3: ");
+
+        students.add(new Student(id, name, g1, g2, g3));
+        System.out.println("Student added successfully!");
+    }
+
+    // View students
+    static void viewStudents() {
+        if (students.isEmpty()) {
+            System.out.println("No student records found.");
+            return;
+        }
+
+        System.out.println("-----------------------------------------------------");
+        System.out.printf("%-10s %-20s %-10s %-15s%n", "ID", "Name", "Average", "Remark");
+        System.out.println("-----------------------------------------------------");
+
+        for (Student s : students) {
+            System.out.printf("%-10s %-20s %-10.2f %-15s%n",
+                    s.id, s.name, s.average, s.remark);
+        }
+
+        System.out.println("-----------------------------------------------------");
+    }
+
+    // Input validation for grades
+    static double getGrade(String prompt) {
+        double grade;
+        while (true) {
+            System.out.print(prompt);
+            grade = scanner.nextDouble();
+            scanner.nextLine(); // clear buffer
+
+            if (grade >= 0 && grade <= 100)
+                return grade;
+            else
+                System.out.println("Invalid grade. Enter a value between 0 and 100.");
+        }
+    }
+
+    // Input validation for menu choice
+    static int getIntInput(String prompt) {
+        while (true) {
+            try {
+                System.out.print(prompt);
+                int value = Integer.parseInt(scanner.nextLine());
+                return value;
+            } catch (Exception e) {
+                System.out.println("Invalid input. Enter a number.");
+            }
+        }
+    }
+}
